@@ -4,6 +4,13 @@ export interface ClassItem {
   grade: number; // 6, 7, 8, 9
   teacher: string; // Giáo viên chủ nhiệm
   saoDoMembers: string[]; // Đội viên Sao Đỏ phụ trách
+  students: string[]; // Danh sách học sinh
+}
+
+export interface SchoolWeek {
+  week: number;
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
 }
 
 export interface Criterion {
@@ -95,7 +102,6 @@ export interface AppSettings {
   geminiModel: string;
 }
 
-// Toàn bộ dữ liệu của ứng dụng lưu trong LocalStorage
 export interface AppData {
   classes: ClassItem[];
   criteria: Criterion[];
@@ -107,4 +113,5 @@ export interface AppData {
   sessions: TrainingSession[];
   progress: Progress;
   settings: AppSettings;
+  schoolWeeks: SchoolWeek[];
 }

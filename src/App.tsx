@@ -14,8 +14,8 @@ import AIConsultant from './components/AIConsultant';
 import SettingsPanel from './components/SettingsPanel';
 import DownloadApp from './components/DownloadApp';
 
-import { AppData, AppSettings, ClassItem, Criterion, InspectionRecord, MovementRecord, RosterItem, TrainingSession, Progress } from './types';
-import { INITIAL_CLASSES, INITIAL_CRITERIA, INITIAL_ROSTERS, INITIAL_INSPECTIONS, INITIAL_MOVEMENTS, INITIAL_SUBJECTS, INITIAL_QUESTIONS, INITIAL_SESSIONS, INITIAL_PROGRESS } from './mockData';
+import { AppData, AppSettings, ClassItem, Criterion, InspectionRecord, MovementRecord, RosterItem, TrainingSession, Progress, SchoolWeek } from './types';
+import { INITIAL_CLASSES, INITIAL_CRITERIA, INITIAL_ROSTERS, INITIAL_INSPECTIONS, INITIAL_MOVEMENTS, INITIAL_SUBJECTS, INITIAL_QUESTIONS, INITIAL_SESSIONS, INITIAL_PROGRESS, INITIAL_WEEKS } from './mockData';
 
 const LOCAL_STORAGE_KEY = 'school_youth_union_data';
 const SETTINGS_STORAGE_KEY = 'school_youth_union_settings';
@@ -41,6 +41,7 @@ export default function App() {
     questions: INITIAL_QUESTIONS,
     sessions: INITIAL_SESSIONS,
     progress: INITIAL_PROGRESS,
+    schoolWeeks: INITIAL_WEEKS,
     settings: {
       theme: 'light',
       soundEnabled: true,
@@ -56,6 +57,15 @@ export default function App() {
       try {
         const parsed = JSON.parse(stored);
         if (parsed.classes && parsed.criteria) {
+          // Backward compatibility for old data without schoolWeeks
+          if (!parsed.schoolWeeks) {
+            parsed.schoolWeeks = INITIAL_WEEKS;
+          }
+          // Backward compatibility for old classes without students
+          parsed.classes = parsed.classes.map((c: any) => ({
+            ...c,
+            students: c.students || []
+          }));
           setAppData(parsed);
         }
       } catch (e) {
@@ -247,6 +257,7 @@ export default function App() {
       questions: INITIAL_QUESTIONS,
       sessions: INITIAL_SESSIONS,
       progress: INITIAL_PROGRESS,
+      schoolWeeks: INITIAL_WEEKS,
       settings: {
         theme: 'light',
         soundEnabled: true,
@@ -267,6 +278,7 @@ export default function App() {
         settings={appData.settings}
         onChangeSettings={handleUpdateSettings}
         activeWeek={activeWeek}
+        schoolWeeks={appData.schoolWeeks || INITIAL_WEEKS}
         onChangeWeek={(wk) => {
           playSoundEffect('click');
           setActiveWeek(wk);

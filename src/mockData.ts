@@ -1,14 +1,14 @@
-import { ClassItem, Criterion, InspectionRecord, MovementRecord, RosterItem, TrainingSubject, TrainingQuestion, TrainingSession } from './types';
+import { ClassItem, Criterion, InspectionRecord, MovementRecord, RosterItem, TrainingSubject, TrainingQuestion, TrainingSession, SchoolWeek } from './types';
 
 export const INITIAL_CLASSES: ClassItem[] = [
-  { id: 'c1', name: 'Chi đội 9A1', grade: 9, teacher: 'Cô Nguyễn Thị Mai', saoDoMembers: ['Nguyễn Văn An', 'Trần Thị Bình'] },
-  { id: 'c2', name: 'Chi đội 9A2', grade: 9, teacher: 'Thầy Lê Hoàng Nam', saoDoMembers: ['Lê Văn Cường', 'Phạm Minh Đức'] },
-  { id: 'c3', name: 'Chi đội 8A1', grade: 8, teacher: 'Cô Phạm Thanh Thủy', saoDoMembers: ['Hoàng Thùy Linh', 'Vũ Anh Tuấn'] },
-  { id: 'c4', name: 'Chi đội 8A2', grade: 8, teacher: 'Thầy Nguyễn Văn Hùng', saoDoMembers: ['Đỗ Duy Mạnh', 'Bùi Tiến Dũng'] },
-  { id: 'c5', name: 'Chi đội 7A1', grade: 7, teacher: 'Cô Đỗ Hồng Hạnh', saoDoMembers: ['Nguyễn Gia Bảo', 'Lê Khánh Ngọc'] },
-  { id: 'c6', name: 'Chi đội 7A2', grade: 7, teacher: 'Cô Hoàng Thu Hà', saoDoMembers: ['Trần Bảo Nam', 'Phạm Thùy Chi'] },
-  { id: 'c7', name: 'Chi đội 6A1', grade: 6, teacher: 'Cô Vũ Thị Lan', saoDoMembers: ['Đặng Minh Khang', 'Nguyễn Hà Linh'] },
-  { id: 'c8', name: 'Chi đội 6A2', grade: 6, teacher: 'Thầy Ngô Tiến Dũng', saoDoMembers: ['Phan Anh Thư', 'Trần Đức Anh'] }
+  { id: 'c1', name: 'Chi đội 9A1', grade: 9, teacher: 'Cô Nguyễn Thị Mai', saoDoMembers: ['Nguyễn Văn An', 'Trần Thị Bình'], students: ['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Hải Đăng'] },
+  { id: 'c2', name: 'Chi đội 9A2', grade: 9, teacher: 'Thầy Lê Hoàng Nam', saoDoMembers: ['Lê Văn Cường', 'Phạm Minh Đức'], students: ['Lê Văn Cường', 'Phạm Minh Đức'] },
+  { id: 'c3', name: 'Chi đội 8A1', grade: 8, teacher: 'Cô Phạm Thanh Thủy', saoDoMembers: ['Hoàng Thùy Linh', 'Vũ Anh Tuấn'], students: ['Hoàng Thùy Linh', 'Vũ Anh Tuấn'] },
+  { id: 'c4', name: 'Chi đội 8A2', grade: 8, teacher: 'Thầy Nguyễn Văn Hùng', saoDoMembers: ['Đỗ Duy Mạnh', 'Bùi Tiến Dũng'], students: ['Đỗ Duy Mạnh', 'Bùi Tiến Dũng'] },
+  { id: 'c5', name: 'Chi đội 7A1', grade: 7, teacher: 'Cô Đỗ Hồng Hạnh', saoDoMembers: ['Nguyễn Gia Bảo', 'Lê Khánh Ngọc'], students: ['Nguyễn Gia Bảo', 'Lê Khánh Ngọc'] },
+  { id: 'c6', name: 'Chi đội 7A2', grade: 7, teacher: 'Cô Hoàng Thu Hà', saoDoMembers: ['Trần Bảo Nam', 'Phạm Thùy Chi'], students: ['Trần Bảo Nam', 'Phạm Thùy Chi'] },
+  { id: 'c7', name: 'Chi đội 6A1', grade: 6, teacher: 'Cô Vũ Thị Lan', saoDoMembers: ['Đặng Minh Khang', 'Nguyễn Hà Linh'], students: ['Đặng Minh Khang', 'Nguyễn Hà Linh'] },
+  { id: 'c8', name: 'Chi đội 6A2', grade: 6, teacher: 'Thầy Ngô Tiến Dũng', saoDoMembers: ['Phan Anh Thư', 'Trần Đức Anh'], students: ['Phan Anh Thư', 'Trần Đức Anh'] }
 ];
 
 export const INITIAL_CRITERIA: Criterion[] = [
@@ -353,3 +353,24 @@ export const INITIAL_PROGRESS = {
   streakDays: 3,
   weakTopics: ['Sổ tay Sao Đỏ & Chấm điểm']
 };
+
+export const INITIAL_WEEKS: SchoolWeek[] = Array.from({ length: 36 }, (_, i) => {
+  const startDate = new Date(2026, 8, 5); // 05/09/2026 (Tháng 8 vì index bắt đầu từ 0)
+  startDate.setDate(startDate.getDate() + i * 7);
+  const endDate = new Date(startDate);
+  endDate.setDate(endDate.getDate() + 6);
+  
+  // Format YYYY-MM-DD
+  const formatTime = (d: Date) => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  return {
+    week: i + 1,
+    startDate: formatTime(startDate),
+    endDate: formatTime(endDate)
+  };
+});

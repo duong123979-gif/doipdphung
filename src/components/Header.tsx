@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { School, Settings, Volume2, VolumeX, ShieldAlert, Check, AlertCircle, Sparkles } from 'lucide-react';
-import { AppSettings } from '../types';
+import { AppSettings, SchoolWeek } from '../types';
 
 interface HeaderProps {
   settings: AppSettings;
   onChangeSettings: (settings: AppSettings) => void;
   activeWeek: number;
+  schoolWeeks: SchoolWeek[];
   onChangeWeek: (week: number) => void;
 }
 
-export default function Header({ settings, onChangeSettings, activeWeek, onChangeWeek }: HeaderProps) {
+export default function Header({ settings, onChangeSettings, activeWeek, schoolWeeks, onChangeWeek }: HeaderProps) {
   const [showKeyModal, setShowKeyModal] = useState(false);
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [showKey, setShowKey] = useState(false);
@@ -101,11 +102,15 @@ export default function Header({ settings, onChangeSettings, activeWeek, onChang
                 onChange={(e) => onChangeWeek(Number(e.target.value))}
                 class="bg-white border border-slate-200 rounded text-xs font-bold py-1 px-2 text-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
               >
-                {[...Array(10)].map((_, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    Tuần {i + 1}
-                  </option>
-                ))}
+                {schoolWeeks.map((sw) => {
+                  const sDate = new Date(sw.startDate).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+                  const eDate = new Date(sw.endDate).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+                  return (
+                    <option key={sw.week} value={sw.week}>
+                      Tuần {sw.week} ({sDate} - {eDate})
+                    </option>
+                  );
+                })}
               </select>
             </div>
 

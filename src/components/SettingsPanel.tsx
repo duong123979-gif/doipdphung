@@ -2,16 +2,19 @@ import React, { useRef, useState } from 'react';
 import { Settings, Save, RefreshCw, Download, Upload, AlertCircle, CheckCircle2, ShieldAlert, Trash2 } from 'lucide-react';
 import { AppData, AppSettings } from '../types';
 
+import DataManagement from './DataManagement';
+
 interface SettingsPanelProps {
   appData: AppData;
   settings: AppSettings;
   onChangeSettings: (settings: AppSettings) => void;
   onImportData: (data: AppData) => void;
   onResetData: () => void;
+  onUpdateAppData: (newData: Partial<AppData>) => void;
 }
 
 export default function SettingsPanel({
-  appData, settings, onChangeSettings, onImportData, onResetData
+  appData, settings, onChangeSettings, onImportData, onResetData, onUpdateAppData
 }: SettingsPanelProps) {
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -245,6 +248,11 @@ export default function SettingsPanel({
           </div>
         </div>
 
+      </div>
+
+      {/* COMPONENT QUẢN LÝ DỮ LIỆU MỞ RỘNG (WEEKS, CLASSES, STUDENTS) */}
+      <div class="col-span-1 lg:col-span-12">
+        <DataManagement appData={appData} onUpdateAppData={onUpdateAppData} />
       </div>
 
     </div>
