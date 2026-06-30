@@ -1,0 +1,6 @@
+{
+  "name": "Quản lý Công tác Đội THCS",
+  "description": "Hệ thống số hóa quy trình phân công trực tuần, chấm điểm thi đua và ghi nhận hoạt động phong trào theo thời gian thực cho Liên đội trường THCS, hỗ trợ bởi Trợ lý Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
